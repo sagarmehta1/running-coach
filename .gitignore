@@ -1,0 +1,72 @@
+# ============================================================
+#  SECRETS / CREDENTIALS — never commit
+# ============================================================
+.env
+.env.*
+.intervals_credentials
+.slack_bot_token
+.slack_webhook
+fitbit_creds.json
+fitbit_token.json
+.gcal_event_ids.json
+.gcal_events_pending.json
+*_session.json
+garmin_session.json
+*credentials*
+*secret*
+*token*
+# (allow the example templates back in)
+!.intervals_credentials.example
+!fitbit_creds.json.example
+
+# ============================================================
+#  PERSONAL DATA — health/training data stays on the local machine
+# ============================================================
+# Live personal workout plan (contains dated plan, medical notes, goals)
+push_workouts.py
+# Personal analysis deliverables and logs
+speed_assessment.md
+coach_runs.md
+training_report.md
+programmed_workouts.md
+analysis_backlog.md
+# Original (unsanitized) design docs — sanitized copies live in docs/
+/coach_system_plan.md
+/loop_prompt.md
+# Analysis outputs (computed from personal data)
+analyses/*_output.md
+analyses/*.json
+analyses/*.csv
+
+# ============================================================
+#  THIRD-PARTY / COPYRIGHT — do not redistribute
+# ============================================================
+pfitz_ch9_dump.txt
+*.pdf
+*.epub
+
+# ============================================================
+#  DATA STORES & LOGS
+# ============================================================
+*.db
+*.sqlite
+*.sqlite3
+sync.log
+*.log
+downloaded_files/
+fit/
+*.fit
+
+# ============================================================
+#  PYTHON / OS JUNK
+# ============================================================
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+.claude/
+.idea/
+.vscode/
