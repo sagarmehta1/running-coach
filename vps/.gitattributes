@@ -1,0 +1,4 @@
+# Keep these LF so they run on the Linux box regardless of the cloning
+# platform's core.autocrlf setting (CRLF would break the script shebangs).
+*.sh text eol=lf
+*.py text eol=lf
