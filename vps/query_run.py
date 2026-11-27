@@ -8,9 +8,29 @@ Usage:
 
 Prints a summary line + per-mile splits. Read-only; no network, no login.
 """
-import sqlite3, os, sys, datetime
+import sqlite3, os, sys, json, datetime
 
 DB = os.path.expanduser("~/.garmin-givemydata/garmin.db")
+STATUS = os.path.expanduser("~/garmin_sync_status.json")
+
+
+def health_banner():
+    """One-line sync-health line so a stale/broken nightly sync is visible."""
+    try:
+        with open(STATUS) as f:
+            s = json.load(f)
+        last = datetime.datetime.fromisoformat(s["last_run"])
+        age_h = (datetime.datetime.now().astimezone() - last).total_seconds() / 3600
+        if s.get("exit_code", 1) != 0:
+            print(f"[X] SYNC HEALTH: last sync FAILED (exit {s.get('exit_code')}, {s['last_run']})")
+        elif age_h > 26:
+            print(f"[!] SYNC HEALTH: stale - last OK sync {age_h:.0f}h ago ({s['last_run']})")
+        else:
+            print(f"[ok] sync {age_h:.0f}h ago")
+    except FileNotFoundError:
+        pass
+    except Exception:
+        pass
 
 
 def dur(s):
@@ -38,6 +58,7 @@ def pace(sec, meters):
 
 
 def main():
+    health_banner()
     arg = sys.argv[1] if len(sys.argv) > 1 else datetime.date.today().isoformat()
     c = sqlite3.connect(DB)
 
